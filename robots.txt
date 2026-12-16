@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sian-medical.kr/sitemap.xml
