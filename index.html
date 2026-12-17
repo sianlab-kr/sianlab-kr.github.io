@@ -768,7 +768,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 
 <script>
 (function(){
-  /* ---------- 칼럼 목록: 새 칼럼을 쓰면 여기 맨 위에 추가하세요 ---------- */
+  /* ---------- 칼럼 목록: 새 칼럼을 쓰면 여기 맨 위에 추가하세요 (날짜는 정렬용으로 일까지 적고, 화면에는 연.월만 표시됨) ---------- */
   const POSTS=[
     {date:"2026.11.11",tag:"비용",title:"AI 노출 비용, 의원의 월 견적은 콘텐츠 대행과 무엇이 다를까?",
      summary:"AI 노출 비용은 월 발행 건수보다 진단, 정보 수정, 재측정의 범위에 따라 달라집니다. 의원이 견적과 최소 계약 기간을 함께 판단할 기준을 정리했습니다.",
@@ -805,11 +805,11 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 
   document.querySelectorAll('[data-posts="cards"]').forEach(el=>{
     el.innerHTML=POSTS.slice(0,3).map(p=>`<a class="post" href="${p.url}" target="_blank" rel="noopener">
-      <p class="meta"><span>${p.date}</span><b>${esc(p.tag)}</b></p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="go">칼럼 읽기 →</span></a>`).join("");
+      <p class="meta"><span>${p.date.slice(0,7)}</span><b>${esc(p.tag)}</b></p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="go">칼럼 읽기 →</span></a>`).join("");
   });
   document.querySelectorAll('[data-posts="rows"]').forEach(el=>{
     el.innerHTML=POSTS.map(p=>`<a class="post-row" href="${p.url}" target="_blank" rel="noopener">
-      <span class="d">${p.date}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div><span class="tag">${esc(p.tag)}</span></a>`).join("");
+      <span class="d">${p.date.slice(0,7)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div><span class="tag">${esc(p.tag)}</span></a>`).join("");
   });
 
   const caseHTML=c=>`<article class="case" data-dept="${c.dept}">
